@@ -9,6 +9,7 @@ else
   G1 E-40 F6000                     ; retract more
 
 G91
+G1 X5 Y5 F6000                      ; wipe the nozzle
 G1 Z2 F1200                         ; lift the nozzle off the last layer
 G90
 

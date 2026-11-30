@@ -1,5 +1,6 @@
 ; skip the exercise if we're dealing with TPU
 if global.filamentType == "TPU"
+  M98 P"wipe.g"
   M99
 
 ; disable filament monitor
@@ -35,9 +36,8 @@ G10
 
 M98 P"wipe.g"
 
-; enable filament monitor
-if var.mfmEnabled != 0
-  M591 D0 S{var.mfmEnabled}
+; restore filament monitor, always sent so the direction is detected after loading
+M591 D0 S{var.mfmEnabled}
 
 ; assure at least 3mm Z clearance, don't fuck up the nozzle again
 if move.axes[2].userPosition < 3
