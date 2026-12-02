@@ -17,6 +17,8 @@ while !fileexists("/sys/daemon.g.bak")
     set var.aimZ = min(max(var.bedZ + (var.bedZ - var.prevZ) * var.lead / var.dt, min(var.bedZ, var.target)), max(var.bedZ, var.target))
   set var.prevZ = var.bedZ
   set var.prevTime = var.now
-  M98 P"/sys/led-top.g" Z{var.aimZ}
+  ; an unhomed Z position is fictional, so hold the tilt until homing is done
+  if move.axes[2].homed
+    M98 P"/sys/led-top.g" Z{var.aimZ}
   M98 P"/sys/led-apply.g" Z{var.aimZ}
   G4 P200

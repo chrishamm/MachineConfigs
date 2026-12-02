@@ -27,14 +27,10 @@ M569 P1.0 S1 D2                                                   ; driver 1.0 g
 M569.2 P0.1 S4 J1.71 O180.0
 M569.2 P0.0 S4 J2.01 O180.0
 
-; Motor Idle Current Reduction
-M906 I30                                                          ; set motor current idle factor
-M84 S30                                                           ; set motor current idle timeout
-
 ; Axes
 M584 X0.1 Y0.0 Z0.2                                               ; set axis mapping
 M350 X16 Y16 Z16 I1                                               ; configure microstepping with interpolation
-M906 X1100 Y1100 Z700                                             ; set axis driver currents
+M906 X1100 Y1100 Z700 I10 T900                                    ; set axis driver currents
 M92 X80 Y80 Z400                                                  ; configure steps per mm
 M208 X10:280 Y2:306 Z0:400                                        ; set minimum and maximum axis limits
 M566 X1800 Y1800 Z120 P1                                          ; set maximum instantaneous speed changes (mm/min)
@@ -44,8 +40,8 @@ M201 X12000 Y12000 Z120                                           ; set accelera
 ; Extruders
 M584 E1.0                                                         ; set extruder mapping
 M350 E16 I1                                                       ; configure microstepping with interpolation
-M906 E750                                                         ; set extruder driver currents
-M92 E400                                                          ; configure steps per mm (default 140)
+M906 E900                                                         ; set extruder driver currents
+M92 E410                                                          ; configure steps per mm (default 140)
 M915 E0 S5                                                        ; set StallGuard threshold
 
 ; Filament Monitor
